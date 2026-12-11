@@ -27,14 +27,14 @@ metadata:
 The real desktop can show mail, chats, passwords and other windows. Before capturing the user's
 screen: say what you will capture and why, prefer a single window or a test display, and offer
 to crop or redact (section 4). Never upload or share captures unless the user asks. Save captures
-to the session artifacts folder (`$QWENLAKE_ARTIFACTS` when set; otherwise a temp folder), not into
+to the session artifacts folder (`$KISSLAKE_ARTIFACTS` when set; otherwise a temp folder), not into
 the user's Pictures folder, and print `[artifact] <path>` so the user sees the image.
 
 **Sandboxed tools** (snap, Flatpak; e.g. Ubuntu's Chromium and Firefox are snaps) cannot write to
 hidden folders such as `~/.local/share/...` (the artifacts folder) and have a private `/tmp`.
 Let them write to a visible folder in the home directory, then move the file:
 `d=$(mktemp -d -p "$HOME" capture-XXXX)` … write to `$d/…` …
-`mkdir -p "$QWENLAKE_ARTIFACTS" && mv "$d"/* "$QWENLAKE_ARTIFACTS"/ && rmdir "$d"`.
+`mkdir -p "$KISSLAKE_ARTIFACTS" && mv "$d"/* "$KISSLAKE_ARTIFACTS"/ && rmdir "$d"`.
 (The artifacts folder may not exist yet: create it with `mkdir -p` before moving files into it.)
 Check with `readlink -f "$(command -v chromium)"` (a `/snap/` path means snap).
 
@@ -120,8 +120,8 @@ see the host `/tmp`, so write to a visible home folder and move the file (sectio
 ```sh
 d=$(mktemp -d -p "$HOME" capture-XXXX)
 chromium --headless --hide-scrollbars --window-size=1280,800 --screenshot="$d/page.png" "https://example.org/" \
-  && mkdir -p "$QWENLAKE_ARTIFACTS" && mv "$d/page.png" "$QWENLAKE_ARTIFACTS/page.png"; rmdir "$d"
-test -s "$QWENLAKE_ARTIFACTS/page.png" && echo "saved" || echo "screenshot FAILED"
+  && mkdir -p "$KISSLAKE_ARTIFACTS" && mv "$d/page.png" "$KISSLAKE_ARTIFACTS/page.png"; rmdir "$d"
+test -s "$KISSLAKE_ARTIFACTS/page.png" && echo "saved" || echo "screenshot FAILED"
 ```
 
 Check the file, not the exit status: Chromium exits 0 even when it cannot write the screenshot.

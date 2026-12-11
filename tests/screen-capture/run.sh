@@ -7,7 +7,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 out="${1:-$(mktemp -d)}"
 mkdir -p "$out"
-image=qwenlake-test-screen-capture
+image=kisslake-test-screen-capture
 podman image exists "$image" || podman build -q -t "$image" "$here" >/dev/null
 
 podman run --rm --userns=keep-id -v "$out":/out:Z -v "$here":/t:ro,Z "$image" bash /t/scenarios.sh

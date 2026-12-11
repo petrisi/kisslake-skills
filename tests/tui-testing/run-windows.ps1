@@ -2,8 +2,8 @@
 #   pwsh tests/tui-testing/run-windows.ps1 [-Out <folder>]
 # Runs the ```powershell blocks of platform/windows.md verbatim (each in a new pwsh: they install
 # tui-test 0.1.1 under %LOCALAPPDATA%\Programs and drive a pwsh session), then checks the other
-# claims: `--` and @args, pywinpty + pyte, pexpect PopenSpawn, and a ratatui app (qwenlake --mock)
-# when qwenlake is on PATH. Needs Python (pip installs pywinpty, pyte, pexpect). Exit 0 = all passed.
+# claims: `--` and @args, pywinpty + pyte, pexpect PopenSpawn, and a ratatui app (kisslake --mock)
+# when kisslake is on PATH. Needs Python (pip installs pywinpty, pyte, pexpect). Exit 0 = all passed.
 param([string]$Out = (Join-Path ([IO.Path]::GetTempPath()) "tuiskill-$PID"))
 $ErrorActionPreference = 'Stop'
 $skill = (Join-Path $PSScriptRoot '..\..\skills\tui-testing' | Resolve-Path).Path
@@ -59,18 +59,18 @@ p.expect("Name"); p.sendline("Ada"); p.expect("Hello Ada"); print("prompt answer
 $o = python pex.py 2>&1 | Out-String
 Record 'pexpect PopenSpawn answers a line-based prompt' ($o -match 'prompt answered') $o
 
-if (Get-Command qwenlake -ErrorAction Ignore) {
-    Write-Output '== a ratatui full-screen app: qwenlake --mock'
+if (Get-Command kisslake -ErrorAction Ignore) {
+    Write-Output '== a ratatui full-screen app: kisslake --mock'
     $S = 'ql-mock'
-    & $tt --session $S run --cols 100 --rows 30 -- qwenlake --mock --no-save 2>&1 | Out-Null
-    & $tt --session $S expect text 'Welcome to qwenlake' --timeout 30000 2>&1 | Out-Null; $a = $LASTEXITCODE
+    & $tt --session $S run --cols 100 --rows 30 -- kisslake --mock --no-save 2>&1 | Out-Null
+    & $tt --session $S expect text 'Welcome to kisslake' --timeout 30000 2>&1 | Out-Null; $a = $LASTEXITCODE
     & $tt --session $S submit 'please run the shell' 2>&1 | Out-Null
     & $tt --session $S expect text 'Mock reply' --timeout 8000 2>&1 | Out-Null; $viaSubmit = $LASTEXITCODE
     & $tt --session $S key press ctrl+u 2>&1 | Out-Null; & $tt --session $S type 'please run the shell' 2>&1 | Out-Null; & $tt --session $S wait idle 2>&1 | Out-Null; & $tt --session $S key press Enter 2>&1 | Out-Null
     & $tt --session $S expect text 'Mock reply' --timeout 30000 2>&1 | Out-Null; $b = $LASTEXITCODE
-    & $tt --session $S screenshot -o "$Out\qwenlake.png" 2>&1 | Out-Null
+    & $tt --session $S screenshot -o "$Out\kisslake.png" 2>&1 | Out-Null
     & $tt --session $S close 2>&1 | Out-Null
-    Record "qwenlake TUI: 'submit' is taken as a paste (not sent), 'type' + 'key press Enter' gets the reply, screenshot" ($a -eq 0 -and $viaSubmit -ne 0 -and $b -eq 0 -and (Test-Path "$Out\qwenlake.png"))
+    Record "kisslake TUI: 'submit' is taken as a paste (not sent), 'type' + 'key press Enter' gets the reply, screenshot" ($a -eq 0 -and $viaSubmit -ne 0 -and $b -eq 0 -and (Test-Path "$Out\kisslake.png"))
 }
 
 $okn = ($script:results | Where-Object { $_ }).Count

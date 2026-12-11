@@ -34,7 +34,7 @@ profile folder:
 ```powershell
 $pw = Join-Path (Get-Location) 'node_modules\.bin\playwright.ps1'      # from the project folder
 $work = Join-Path $env:TEMP 'pw-cli'; New-Item -ItemType Directory -Force $work | Out-Null; Push-Location $work
-& $pw cli -s=check open http://127.0.0.1:4173/ --browser chromium --profile "$env:LOCALAPPDATA\qwenlake\pw-cli-profile"
+& $pw cli -s=check open http://127.0.0.1:4173/ --browser chromium --profile "$env:LOCALAPPDATA\kisslake\pw-cli-profile"
 & $pw cli -s=check snapshot
 & $pw cli -s=check close
 Pop-Location
@@ -44,7 +44,7 @@ Pop-Location
 Set-Content one-off.mjs @'
 import { chromium } from "@playwright/test";
 import path from "node:path";
-const ctx = await chromium.launchPersistentContext(path.join(process.env.LOCALAPPDATA, "qwenlake", "pw-profile"), { channel: "chromium" });
+const ctx = await chromium.launchPersistentContext(path.join(process.env.LOCALAPPDATA, "kisslake", "pw-profile"), { channel: "chromium" });
 const page = ctx.pages()[0] ?? await ctx.newPage();
 await page.goto("http://127.0.0.1:4173/");
 await page.screenshot({ path: "page.png", fullPage: true });

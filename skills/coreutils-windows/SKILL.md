@@ -65,7 +65,7 @@ program (`curl.exe`, `where.exe`, `sort.exe`, `tar.exe`).
   (or `| Out-String`) when one shell command runs several.
 - **Native output encoding**: UTF-8 output of a program (Python, Git, uutils) arrives garbled
   (ä → `├ñ`) while `[Console]::OutputEncoding` is the OEM code page (437 here, both versions).
-  Set `[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)` first. (qwenlake's shell
+  Set `[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)` first. (kisslake's shell
   tool already does this for its PowerShell commands; a plain terminal or script doesn't.)
 
 ## 3. Common commands in PowerShell 7

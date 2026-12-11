@@ -475,7 +475,7 @@ expect = ""
 query = "model an L-bracket with two mounting holes and export it as STL for 3D printing"
 expect = "build123d"
 [[case]]
-query = "install the build123d mcp server for qwenlake"
+query = "install the build123d mcp server for kisslake"
 expect = "build123d"
 [[case]]
 query = "upgrade build123d-mcp to the latest version"

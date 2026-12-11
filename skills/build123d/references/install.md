@@ -48,7 +48,7 @@ curl -s https://pypi.org/pypi/cadquery-ocp-novtk/json | jq -r '.urls[].filename'
 | pipx | `pipx install --python 3.12 build123d-mcp` | same model as uv tool, slower resolve |
 | Scripting only, no install | `uv run --python 3.12 --with build123d python script.py` | one-off parametric scripts / exports |
 
-- **Never register `uvx build123d-mcp@latest` in mcp.json.** qwenlake trust is tied to
+- **Never register `uvx build123d-mcp@latest` in mcp.json.** kisslake trust is tied to
   the command line, which for uvx never changes — a trusted uvx entry would silently
   run every new upstream release. Register a pinned `uv tool install` shim instead
   (its command line is stable; upgrades are explicit `uv tool upgrade` actions).
@@ -78,9 +78,9 @@ is borrowed via `pyvenv.cfg`: uninstalling that Python breaks the tool until re-
 
 ## Registering with MCP clients
 
-- **qwenlake**: the stdio + `"lifetime": "session"` entry shown in `SKILL.md`, with the
+- **kisslake**: the stdio + `"lifetime": "session"` entry shown in `SKILL.md`, with the
   absolute shim path from `uv tool dir --bin`. After verification, optionally
-  `qwenlake mcp trust build123d` (a changed command/URL untrusts it again).
+  `kisslake mcp trust build123d` (a changed command/URL untrusts it again).
 - **Other stdio clients**: `command: "build123d-mcp"` or the absolute shim path, no args.
 - **HTTP variant** (`--transport http --host 127.0.0.1 --port <port>`, URL `…/mcp`):
   only when a client cannot do stdio or several clients must share one session. The
@@ -90,15 +90,15 @@ is borrowed via `pyvenv.cfg`: uninstalling that Python breaks the tool until re-
 
 ## Complete and verify the installation
 
-Run in order; each step proves one layer. Steps 2–6 must run inside a qwenlake
-session (the agent's own commands, or `!qwenlake mcp …` typed at the prompt): a
-session-held server refuses `qwenlake mcp` from a plain terminal. The first contact in a
+Run in order; each step proves one layer. Steps 2–6 must run inside a kisslake
+session (the agent's own commands, or `!kisslake mcp …` typed at the prompt): a
+session-held server refuses `kisslake mcp` from a plain terminal. The first contact in a
 session asks for approval once; set timeouts as in `SKILL.md`.
 
 1. **CLI**: `build123d-mcp --version` → expected version.
-2. **Registration**: `qwenlake mcp servers` shows the entry; `qwenlake mcp tools build123d`
+2. **Registration**: `kisslake mcp servers` shows the entry; `kisslake mcp tools build123d`
    lists tools (48 as of 2026-12-08) and starts the session-held server.
-3. **Pipelines**: `qwenlake mcp call build123d version '{}'` and `health_check '{}'`
+3. **Pipelines**: `kisslake mcp call build123d version '{}'` and `health_check '{}'`
    → all four pipelines ok.
 4. **Model + persistence**: `execute` with `from build123d import *` /
    `part = Box(20,20,10) - Cylinder(4,10)` / `show(part, "test_cube")` → volume
@@ -107,7 +107,7 @@ session asks for approval once; set timeouts as in `SKILL.md`.
 5. **See + export**: `render_view {"objects":"test_cube","save_to":"<abs>/test.png"}`
    (look at the PNG); `export {"format":"step,stl","filename":"<abs>/test_cube"}`
    → .step + .stl on disk.
-6. **Reset**: `qwenlake mcp stop build123d` → next call starts fresh (state gone).
+6. **Reset**: `kisslake mcp stop build123d` → next call starts fresh (state gone).
 7. **Headless library** (no MCP):
    `uv run --python 3.12 --with build123d python -c "from build123d import *; print(Box(1,1,1).volume)"`
    → ≈1.0.

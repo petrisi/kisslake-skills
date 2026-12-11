@@ -6,11 +6,11 @@ skill's folder; needs `python3-gi`, preinstalled on GNOME):
 
 ```sh
 H=<skill dir>/scripts/portal-capture.py
-python3 "$H" screenshot -o "$QWENLAKE_ARTIFACTS/screen.png"          # whole screen, usually no dialog
+python3 "$H" screenshot -o "$KISSLAKE_ARTIFACTS/screen.png"          # whole screen, usually no dialog
 python3 "$H" screenshot --interactive -o shot.png                    # GNOME's own picker (region/window/screen)
 python3 "$H" screenshot --via-screencast -o shot.png                 # if the Screenshot portal is refused
-python3 "$H" window-shot -o "$QWENLAKE_ARTIFACTS/window.png"         # one window (picker, see below)
-python3 "$H" record -o "$QWENLAKE_ARTIFACTS/clip.mp4" --seconds 10   # screen; --window, --no-cursor, --fps 15
+python3 "$H" window-shot -o "$KISSLAKE_ARTIFACTS/window.png"         # one window (picker, see below)
+python3 "$H" record -o "$KISSLAKE_ARTIFACTS/clip.mp4" --seconds 10   # screen; --window, --no-cursor, --fps 15
 python3 "$H" record -o clip.webm --seconds 10 --audio system         # + what is playing (mic: --audio mic)
 ```
 
@@ -28,9 +28,9 @@ How GNOME behaves (tested on GNOME 50, xdg-desktop-portal 1.21):
   Tell the user in advance: *"a GNOME dialog will ask which window to share: pick X and tick
   'Remember this selection'."* The first two captures may each show the picker; after that the
   choice is reused silently until the window closes. Use `--reselect` to choose again.
-- The helper registers the app ID `io.github.petrisi.qwenlake` (it creates a hidden
-  `~/.local/share/applications/io.github.petrisi.qwenlake.desktop` once) so GNOME can remember
-  choices. Permissions then appear in **Settings → Apps → qwenlake**, where the user can revoke them.
+- The helper registers the app ID `io.github.petrisi.kisslake` (it creates a hidden
+  `~/.local/share/applications/io.github.petrisi.kisslake.desktop` once) so GNOME can remember
+  choices. Permissions then appear in **Settings → Apps → kisslake**, where the user can revoke them.
 - A **denied** permission stays denied: the helper exits 1. Ask the user to allow it in Settings →
   Apps, or use `--interactive`.
 - Window streams arrive at higher resolution than the screen with fractional scaling (e.g.
@@ -112,7 +112,7 @@ Use these to capture an app without touching the user's desktop (CI, containers,
 # X11: virtual framebuffer
 Xvfb :99 -screen 0 1280x800x24 -nolisten tcp & export DISPLAY=:99
 my-app &  sleep 2
-maim "$QWENLAKE_ARTIFACTS/app.png"
+maim "$KISSLAKE_ARTIFACTS/app.png"
 # or simply: xvfb-run -a -s "-screen 0 1280x800x24" sh -c 'my-app & sleep 2; maim app.png'
 
 # Wayland: headless Sway (no GPU needed)
@@ -120,7 +120,7 @@ export XDG_RUNTIME_DIR=$(mktemp -d)
 printf 'output HEADLESS-1 resolution 1280x800\nexec my-app\n' > /tmp/sway.conf
 WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman sway -c /tmp/sway.conf &
 sleep 2; export WAYLAND_DISPLAY=wayland-1   # check: ls "$XDG_RUNTIME_DIR"
-grim "$QWENLAKE_ARTIFACTS/app.png"
+grim "$KISSLAKE_ARTIFACTS/app.png"
 ```
 
 Packages: Debian/Ubuntu `xvfb` (provides `xvfb-run`); `sway grim`. Wait until the window exists

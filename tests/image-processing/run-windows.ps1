@@ -9,7 +9,7 @@
 # Exit 0 = all passed.
 param(
     [string]$Out = (Join-Path ([IO.Path]::GetTempPath()) "imgskill-$PID"),
-    [string]$Tools = (Join-Path $HOME 'qwenlake-test\tools')
+    [string]$Tools = (Join-Path $HOME 'kisslake-test\tools')
 )
 $ErrorActionPreference = 'Stop'
 $skill = Join-Path $PSScriptRoot '..\..\skills\image-processing' | Resolve-Path

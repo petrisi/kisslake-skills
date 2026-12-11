@@ -14,7 +14,7 @@ artifacts folder may not exist yet:
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 Add-Type -Namespace Win32 -Name Dpi -MemberDefinition '[DllImport("user32.dll")] public static extern bool SetProcessDPIAware();'
 [Win32.Dpi]::SetProcessDPIAware() | Out-Null
-$dir = $env:QWENLAKE_ARTIFACTS ?? $env:TEMP; New-Item -ItemType Directory -Force $dir | Out-Null
+$dir = $env:KISSLAKE_ARTIFACTS ?? $env:TEMP; New-Item -ItemType Directory -Force $dir | Out-Null
 $b = [System.Windows.Forms.SystemInformation]::VirtualScreen      # all monitors; PrimaryScreen.Bounds for one
 $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
 $g = [System.Drawing.Graphics]::FromImage($bmp)
@@ -44,7 +44,7 @@ $bmp = New-Object System.Drawing.Bitmap ($r.R - $r.L), ($r.B - $r.T)
 $g = [System.Drawing.Graphics]::FromImage($bmp); $hdc = $g.GetHdc()
 [Win32.Win]::PrintWindow($h, $hdc, 2) | Out-Null; $g.ReleaseHdc($hdc); $g.Dispose()
 $shot = $bmp.Clone((New-Object System.Drawing.Rectangle ($v.L - $r.L), ($v.T - $r.T), ($v.R - $v.L), ($v.B - $v.T)), $bmp.PixelFormat); $bmp.Dispose()
-$dir = $env:QWENLAKE_ARTIFACTS ?? $env:TEMP; New-Item -ItemType Directory -Force $dir | Out-Null
+$dir = $env:KISSLAKE_ARTIFACTS ?? $env:TEMP; New-Item -ItemType Directory -Force $dir | Out-Null
 $out = Join-Path $dir 'window.png'; $shot.Save($out, [System.Drawing.Imaging.ImageFormat]::Png); $shot.Dispose()
 "[artifact] $out"
 ```
@@ -58,7 +58,7 @@ Pictures\Screenshots.
 refuses ("height not divisible by 2"): keep the crop filter below.
 
 ```powershell
-$dir = $env:QWENLAKE_ARTIFACTS ?? $env:TEMP; New-Item -ItemType Directory -Force $dir | Out-Null
+$dir = $env:KISSLAKE_ARTIFACTS ?? $env:TEMP; New-Item -ItemType Directory -Force $dir | Out-Null
 ffmpeg -nostdin -y -v error -f gdigrab -framerate 30 -i desktop -t 5 -vf "crop=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -preset veryfast -pix_fmt yuv420p "$dir\clip.mp4"
 ffmpeg -nostdin -y -v error -f gdigrab -framerate 30 -i title="Capture Test" -t 3 -vf "crop=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -pix_fmt yuv420p "$dir\window.mp4"
 ffmpeg -nostdin -y -v error -filter_complex "ddagrab=0,hwdownload,format=bgra,crop=trunc(iw/2)*2:trunc(ih/2)*2" -t 3 -c:v libx264 -pix_fmt yuv420p "$dir\dda.mp4"
@@ -90,6 +90,6 @@ password): ten screenshots within 10 minutes locked the account under the defaul
 which also blocks SSH. With the folder below, only its first use costs one.
 
 ```powershell
-$dir = $env:QWENLAKE_ARTIFACTS ?? $env:TEMP; New-Item -ItemType Directory -Force $dir | Out-Null
-& "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless --hide-scrollbars --window-size=1280,800 "--user-data-dir=$env:LOCALAPPDATA\qwenlake\edge-headless" "--screenshot=$dir\page.png" https://example.org/
+$dir = $env:KISSLAKE_ARTIFACTS ?? $env:TEMP; New-Item -ItemType Directory -Force $dir | Out-Null
+& "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless --hide-scrollbars --window-size=1280,800 "--user-data-dir=$env:LOCALAPPDATA\kisslake\edge-headless" "--screenshot=$dir\page.png" https://example.org/
 ```

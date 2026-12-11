@@ -6,7 +6,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 skill="$(cd "$here/../../skills/desktop-ui-automation" && pwd)"
 out="${1:-$(mktemp -d)}"
 mkdir -p "$out"
-image=qwenlake-test-desktop-ui
+image=kisslake-test-desktop-ui
 podman image exists "$image" || podman build -q -t "$image" "$here" >/dev/null
 status=0
 podman run --rm --userns=keep-id -v "$out":/out:Z -v "$here":/t:ro,Z -v "$skill":/skill:ro,Z "$image" \

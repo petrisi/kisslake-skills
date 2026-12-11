@@ -1,18 +1,19 @@
-# qwenlake-skills
+# kisslake-skills
 
-Skills for [qwenlake](https://github.com/petrisi/qwenlake) in the
+Skills for kisslake (a local-model fork of [qwenlake](https://github.com/petrisi/qwenlake)) in the
 [Agent Skills](https://agentskills.io) format: procedures and tool knowledge for development,
 design and media, and systems management on Linux and Windows.
 
 ```sh
-qwenlake skill sync      # clone or update this pack
-qwenlake skill list      # skills available on this machine
+kisslake skill sync      # clone or update this pack
+kisslake skill list      # skills available on this machine
 ```
 
-Licensed under the Apache License 2.0 (see LICENSE).
+Forked from [qwenlake-skills](https://github.com/petrisi/qwenlake-skills) at `8251e47` (2026-12-11); verification records below
+from before the fork were made with qwenlake. Licensed under the Apache License 2.0 (see LICENSE).
 
 The skills are plain `SKILL.md` folders and can be used by other Agent Skills compatible tools;
-the OS-specific parts and metadata below are qwenlake conventions.
+the OS-specific parts and metadata below are kisslake conventions.
 
 ## Layout
 
@@ -41,7 +42,7 @@ eval/queries.toml       # retrieval eval: realistic requests → expected skill
 ## Quality bar
 
 - Based on current official documentation; sources and date recorded in the skill.
-- Retrieval eval: realistic requests find the skill (`qwenlake eval skills --library skills --set eval/queries.toml`).
+- Retrieval eval: realistic requests find the skill (`kisslake eval skills --library skills --set eval/queries.toml`).
 - Scenario tests on Linux in throwaway environments (rootless Podman, Incus); Windows parts are
   written from documentation and marked `verified-windows: no` until tested on Windows.
 - Safety: dry runs and backups before destructive steps; a verification step for every procedure.
@@ -68,5 +69,5 @@ eval/queries.toml       # retrieval eval: realistic requests → expected skill
 | [lint](skills/lint/SKILL.md) | development | verified 2026-12-09 (ruff 0.17.6, Biome 2.6.10, html-validate 11.27, TypeScript 7.0.2, ShellCheck 0.11, PSScriptAnalyzer 1.25.0 in PowerShell 7.7, clippy, yamllint 1.37, actionlint 1.7.12, Node 22 on Ubuntu 26.04: every command on planted-bug and clean files, `tests/lint/run.py --npx`) | verified 2026-12-09 (Windows sandbox with pwsh 7.7 and 5.1, Node 26.14, Python 3.15, every tool installed: `tests/lint/run.py --npx` 50 ok, every documented command run verbatim in pwsh 7 and 5.1; also Windows 10 with Node 20.16 and html-validate 9) |
 | [build123d](skills/build123d/SKILL.md) | design, CAD | verified 2026-12-08 (build123d-mcp 0.3.91 with build123d 0.13.0, uv 0.13, Python 3.12 on headless Ubuntu 26.04 with qwenlake 0.1.2: install from scratch, all 7 verification steps, an L-bracket through every named tool, RLIMIT and viewer-socket flags; by hand, no scripted test yet) | verified 2026-12-08 (build123d-mcp 0.3.91 from `uv tool` on Windows 10 with qwenlake 0.1.2, by the qwenlake session that wrote it: session-held server, health_check, model, PNG render, STEP+STL export; no scripted test yet) |
 
-Scenario tests: `tests/<skill>/run.sh` (rootless Podman). Live agent tests run from the qwenlake
+Scenario tests: `tests/<skill>/run.sh` (rootless Podman). Live agent tests run from the kisslake
 repo: `QL_SKILL_DIR=<this repo>/skills QL_LIVE_PROMPT="…" cargo test -p ql-core --test live live_pack_skill -- --ignored --nocapture`.

@@ -39,10 +39,10 @@ gi.require_version("Gio", "2.0")
 from gi.repository import Gio, GLib  # noqa: E402
 
 T_START = time.monotonic()
-APP_ID = os.environ.get("PORTAL_CAPTURE_APP_ID", "io.github.petrisi.qwenlake")
+APP_ID = os.environ.get("PORTAL_CAPTURE_APP_ID", "io.github.petrisi.kisslake")
 PORTAL = "org.freedesktop.portal.Desktop"
 PATH = "/org/freedesktop/portal/desktop"
-TOKEN_DIR = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state")) / "qwenlake" / "screencast"
+TOKEN_DIR = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local" / "state")) / "kisslake" / "screencast"
 
 
 class Cancelled(Exception):
@@ -79,9 +79,9 @@ class Portal:
             try:
                 desktop.parent.mkdir(parents=True, exist_ok=True)
                 desktop.write_text(
-                    "[Desktop Entry]\nType=Application\nName=qwenlake\n"
-                    "Comment=Screen capture for the qwenlake agent (xdg-desktop-portal identity)\n"
-                    "Exec=qwenlake\nTerminal=true\nNoDisplay=true\n"
+                    "[Desktop Entry]\nType=Application\nName=kisslake\n"
+                    "Comment=Screen capture for the kisslake agent (xdg-desktop-portal identity)\n"
+                    "Exec=kisslake\nTerminal=true\nNoDisplay=true\n"
                 )
                 print(f"note: created {desktop} so the desktop can remember capture permissions", file=sys.stderr)
             except OSError:
@@ -95,7 +95,7 @@ class Portal:
             return False
 
     def _token(self):
-        return "qwenlake_" + "".join(random.choices(string.ascii_lowercase + string.digits, k=10))
+        return "kisslake_" + "".join(random.choices(string.ascii_lowercase + string.digits, k=10))
 
     def request(self, iface, method, args_fn, timeout=180, raise_denied=False):
         """Call a portal method that answers through a Request object; return its results dict.

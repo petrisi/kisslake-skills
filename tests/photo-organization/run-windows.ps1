@@ -9,7 +9,7 @@
 # Writes only inside -Out. Exit 0 = all passed.
 param([string]$Out = (Join-Path ([IO.Path]::GetTempPath()) "photoskill-$PID"))
 $ErrorActionPreference = 'Stop'
-[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)   # as qwenlake's shell does
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)   # as kisslake's shell does
 $skill = (Join-Path $PSScriptRoot '..\..\skills\photo-organization' | Resolve-Path).Path
 $script:results = @()
 

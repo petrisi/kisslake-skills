@@ -1,5 +1,5 @@
 #!/bin/sh
-# Throwaway LXD test VMs for the qwenlake-skills lxd skill. Everything lives in this folder.
+# Throwaway LXD test VMs for the kisslake-skills lxd skill. Everything lives in this folder.
 #   sh vm.sh start NAME SSHPORT   create (first time) and boot a VM; ssh -p SSHPORT ubuntu@127.0.0.1
 #   sh vm.sh stop NAME
 #   sh vm.sh destroy NAME          stop it and delete its disks and seed (named files only)
@@ -13,7 +13,7 @@ cmd=$1; name=$2
 case "$cmd" in
 start)
   port=$3
-  [ -f "$D/id_ed25519" ] || ssh-keygen -q -t ed25519 -N '' -C qwenlake-lxd-test -f "$D/id_ed25519"
+  [ -f "$D/id_ed25519" ] || ssh-keygen -q -t ed25519 -N '' -C kisslake-lxd-test -f "$D/id_ed25519"
   if [ ! -f "$D/$name.qcow2" ]; then
     qemu-img create -q -f qcow2 -b "$BASE" -F qcow2 "$D/$name.qcow2" 40G
     qemu-img create -q -f qcow2 "$D/$name-zfs.qcow2" 20G

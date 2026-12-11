@@ -2,7 +2,7 @@
 # Scenario tests for the tui-testing skill.
 #   tests/tui-testing/run.sh [outdir]
 # Container (rootless Podman): tui-test against htop, vim, dialog and a prompt app; tmux and
-# pexpect/pyte fallbacks. Host: qwenlake's own TUI in mock mode (if installed) and the Python API.
+# pexpect/pyte fallbacks. Host: kisslake's own TUI in mock mode (if installed) and the Python API.
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 out="${1:-$(mktemp -d)}"
@@ -17,7 +17,7 @@ if [ ! -x "$vhsdir/vhs" ]; then
    grep ' vhs_2.0.0_Linux_x86_64.tar.gz$' checksums.txt | sha256sum -c - >/dev/null &&
    tar -xzf vhs_2.0.0_Linux_x86_64.tar.gz --strip-components=1 --wildcards '*/vhs') || { echo "VHS download failed"; status=1; }
 fi
-image=qwenlake-test-tui
+image=kisslake-test-tui
 podman image exists "$image" || podman build -q -t "$image" "$here" >/dev/null
 podman run --rm --userns=keep-id -v "$out":/out:Z -v "$here":/t:ro,Z -v "$(dirname "$tt")/tui-test":/opt/tui-test/tui-test:ro,Z -v "$vhsdir/vhs":/opt/tui-test/vhs:ro,Z \
   "$image" bash /t/scenarios.sh || status=1
@@ -50,11 +50,11 @@ else
 fi
 
 echo "== host"
-if command -v qwenlake >/dev/null; then
-  S=qwenlake-dogfood-$$
+if command -v kisslake >/dev/null; then
+  S=kisslake-dogfood-$$
   TT() { tui-test --session "$S" "$@"; }
   {
-    TT run --cols 120 --rows 35 -- qwenlake --mock >/dev/null &&
+    TT run --cols 120 --rows 35 -- kisslake --mock >/dev/null &&
     TT expect text "ready" --timeout 15000 >/dev/null &&
     TT type "hello from tui-testing" >/dev/null && TT key press Enter >/dev/null &&
     TT expect text "Mock reply" --timeout 20000 >/dev/null &&
@@ -65,11 +65,11 @@ if command -v qwenlake >/dev/null; then
     TT key press ctrl+c >/dev/null && TT expect text "press Ctrl+C again" --timeout 3000 >/dev/null &&
     TT key press ctrl+c >/dev/null &&
     TT wait exit --timeout 15000 >/dev/null
-  } >"$out/qwenlake.log" 2>&1 && echo "  ok    qwenlake-mock-tui (prompt, reply, Ctrl+C twice while busy quits)" ||
-    { echo "  FAIL  qwenlake-mock-tui (see $out/qwenlake.log)"; TT text >>"$out/qwenlake.log" 2>&1; status=1; }
+  } >"$out/kisslake.log" 2>&1 && echo "  ok    kisslake-mock-tui (prompt, reply, Ctrl+C twice while busy quits)" ||
+    { echo "  FAIL  kisslake-mock-tui (see $out/kisslake.log)"; TT text >>"$out/kisslake.log" 2>&1; status=1; }
   TT kill >/dev/null 2>&1; TT close >/dev/null 2>&1
 else
-  echo "  skip  qwenlake-mock-tui (qwenlake not installed)"
+  echo "  skip  kisslake-mock-tui (kisslake not installed)"
 fi
 
 venv="$out/venv"

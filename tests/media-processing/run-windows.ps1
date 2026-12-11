@@ -114,7 +114,7 @@ Write-Host '== claims'
 ffmpeg @F -f lavfi -i testsrc2 -t 1 exists.mp4; $before = (Get-Item exists.mp4).LastWriteTimeUtc
 $r = ffmpeg -hide_banner -nostdin -n -f lavfi -i testsrc2=size=320x240 -t 1 exists.mp4 2>&1 | Out-String
 Record "ffmpeg 9: -n with existing output: not replaced, error 'File exists' (exit $LASTEXITCODE)" ($LASTEXITCODE -ne 0 -and $r -match 'File exists' -and (Get-Item exists.mp4).LastWriteTimeUtc -eq $before)
-# qwenlake runs commands with stdin closed: the overwrite prompt reads end-of-file and gives up.
+# kisslake runs commands with stdin closed: the overwrite prompt reads end-of-file and gives up.
 $p = Start-Process ffmpeg -ArgumentList '-hide_banner -f lavfi -i testsrc2=size=320x240 -t 1 exists.mp4' -RedirectStandardInput (New-Item -Force empty.txt) -RedirectStandardError prompt.txt -NoNewWindow -PassThru
 $done = $p.WaitForExit(15000); if (-not $done) { $p.Kill() }
 Record "without -y and stdin closed: no hang, file kept (exit $($p.ExitCode))" ($done -and (Get-Item exists.mp4).LastWriteTimeUtc -eq $before) (Get-Content prompt.txt -Raw)

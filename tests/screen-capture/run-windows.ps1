@@ -3,7 +3,7 @@
 # Needs ffmpeg (winget Gyan.FFmpeg), ImageMagick, Python with Pillow, Microsoft Edge, internet access
 # (example.org). Opens its own test windows ("Capture Test" red, "Capture Cover" blue on top) and
 # closes them. Each ```powershell block of platform/windows.md runs verbatim in a new pwsh, as
-# qwenlake's shell runs commands. Exit 0 = all passed.
+# kisslake's shell runs commands. Exit 0 = all passed.
 param([string]$Out = (Join-Path ([IO.Path]::GetTempPath()) "screenskill-$PID"))
 $ErrorActionPreference = 'Stop'
 $skill = (Join-Path $PSScriptRoot '..\..\skills\screen-capture' | Resolve-Path).Path
@@ -53,7 +53,7 @@ $blocks = [regex]::Matches((Get-Content (Join-Path $skill 'platform\windows.md')
 $i = 0
 foreach ($b in $blocks) {
     $i++
-    $env:QWENLAKE_ARTIFACTS = $art
+    $env:KISSLAKE_ARTIFACTS = $art
     $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($b.Groups[1].Value))
     $o = pwsh -NoProfile -NonInteractive -EncodedCommand $enc 2>&1 | Out-String; $code = $LASTEXITCODE
     Record "windows.md block $i runs verbatim" ($code -eq 0 -and $o -cnotmatch 'Exception|error:|Error opening') "exit $code $o"     # Edge's ERROR: log lines are noise
@@ -81,7 +81,7 @@ $s = Stats win-copy.png
 Record "CopyFromScreen of the window's rectangle includes the cover (b=$($s[5]))" ([double]$s[5] -gt 0.2)
 [U]::ShowWindow($h, 6) | Out-Null; for ($n = 0; $n -lt 50 -and -not [U]::IsIconic($h); $n++) { Start-Sleep -Milliseconds 100 }; Start-Sleep 1
 $enc = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes(($blocks[1].Groups[1].Value).Replace("'window.png'", "'window-min.png'")))
-$env:QWENLAKE_ARTIFACTS = $art; pwsh -NoProfile -EncodedCommand $enc 2>&1 | Out-Null
+$env:KISSLAKE_ARTIFACTS = $art; pwsh -NoProfile -EncodedCommand $enc 2>&1 | Out-Null
 $s = Stats "$art\window-min.png"
 Record "minimized window gives only a $($s[0])x$($s[1]) stub" ([int]$s[0] -le 200 -and [int]$s[1] -le 60)
 [U]::ShowWindow($h, 9) | Out-Null; Start-Sleep 1

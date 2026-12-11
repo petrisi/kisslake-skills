@@ -40,7 +40,7 @@ try:
     import PIL  # noqa: F401
 except ImportError:
     print("python3-pil missing on the host; checking sizes inside the container instead")
-    sys.exit(subprocess.call(["podman", "run", "--rm", "-v", f"{out}:/out:Z", "-v", f"{Path(__file__).parent}:/t:ro,Z", "qwenlake-test-screen-capture", "python3", "/t/check.py", "/out"]))
+    sys.exit(subprocess.call(["podman", "run", "--rm", "-v", f"{out}:/out:Z", "-v", f"{Path(__file__).parent}:/t:ro,Z", "kisslake-test-screen-capture", "python3", "/t/check.py", "/out"]))
 
 for name, size in expect.items():
     p = out / name

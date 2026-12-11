@@ -1,5 +1,5 @@
 {
-  "name": "qwenlake-skill-playwright-tests",
+  "name": "kisslake-skill-playwright-tests",
   "private": true,
   "type": "module",
   "scripts": { "test": "playwright test" },

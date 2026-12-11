@@ -18,13 +18,13 @@ builder (`with BuildPart() as p:`); units mm. Selectors (`edges().filter_by(Axis
 `faces().sort_by(Axis.Z)[-1]`) pick the edges/faces that fillets, chamfers and holes act on. Exports STEP/STL/3MF/DXF/SVG, imports
 STEP/STL/3MF. Pre-1.0 with frequent releases. Typical parts: brackets, plates,
 enclosures, cases, 3D-print components. The MCP server is **build123d-mcp**
-(github.com/pzfreo/build123d-mcp). For qwenlake MCP mechanics (approvals, trust,
+(github.com/pzfreo/build123d-mcp). For kisslake MCP mechanics (approvals, trust,
 schemas) see the built-in skill `mcp`.
 
 **Not installed, out of date (upgrade), or broken? Read `references/install.md`** —
 latest versions from PyPI, install types, registration, full verification, troubleshooting.
 
-## How the server runs in qwenlake
+## How the server runs in kisslake
 
 `mcp.json` entry: stdio, absolute shim path, session lifetime:
 
@@ -32,14 +32,14 @@ latest versions from PyPI, install types, registration, full verification, troub
 "build123d": { "command": "<abs path>/build123d-mcp", "lifetime": "session" }
 ```
 
-qwenlake starts it at first approved use; the CAD state (Python namespace,
+kisslake starts it at first approved use; the CAD state (Python namespace,
 `current_shape`, `show()` registry, snapshots) survives across separate
-`qwenlake mcp call` invocations, is shared with subagents, and ends with the session.
-`qwenlake mcp stop build123d` resets it.
+`kisslake mcp call` invocations, is shared with subagents, and ends with the session.
+`kisslake mcp stop build123d` resets it.
 
 The first call can be slow (kernel + worker startup; ~3 s on Linux, up to ~40 s on a
 cold Windows start). Pass `--timeout <s>` on every call that may be slow, e.g.
-`qwenlake mcp call --timeout 600 build123d execute -` (default 120 s; qwenlake 0.1.3 or later
+`kisslake mcp call --timeout 600 build123d execute -` (default 120 s; kisslake
 needed for a per-call --timeout on a session-held server, 0.1.2 kept the first call's).
 The server also limits user code to 120 s by itself (`--exec-timeout`; raise it with
 `"args": ["--exec-timeout", "600"]` in the mcp.json entry). A timed-out call keeps running
@@ -51,14 +51,14 @@ is lost: rebuild, don't assume it is there.
 
 ## Quick check and upgrade
 
-`qwenlake mcp servers` shows the entry;
-`qwenlake mcp call --timeout 600 build123d health_check '{}'` → render_png / render_svg /
+`kisslake mcp servers` shows the entry;
+`kisslake mcp call --timeout 600 build123d health_check '{}'` → render_png / render_svg /
 export_step / export_stl all `"ok": true`.
 Upgrade: `uv tool upgrade build123d-mcp` — upgrade the pinned tool env explicitly.
 
 ## Procedure for modeling work
 
-1. `qwenlake mcp tools build123d --grep <word>`; `qwenlake mcp schema build123d <tool>`
+1. `kisslake mcp tools build123d --grep <word>`; `kisslake mcp schema build123d <tool>`
    before first use. Stuck? `workflow_hints`, `repair_hints`, `repair_advice`, `last_error`.
 2. Build with `execute` (arg `code`); register results with `show(part, "name")` —
    prints volume/face count immediately. After any boolean (`-`, `+`, `&`) call
@@ -101,7 +101,7 @@ Upgrade: `uv tool upgrade build123d-mcp` — upgrade the pinned tool env explici
 - Repair: `last_error`, `repair_hints`, `repair_advice`.
 - `install_skill` copies an upstream workflow skill into the current project: don't use
   it (it leaves foreign files in the user's project). To read upstream guidance, use the
-  resource instead: `qwenlake mcp resources build123d --read build123d://skill/modeling`
+  resource instead: `kisslake mcp resources build123d --read build123d://skill/modeling`
   (also /edit, /repair).
 - Part library (`search_library`, `load_part`): only present when a library is installed;
   not counted in the 48.
@@ -109,7 +109,7 @@ Upgrade: `uv tool upgrade build123d-mcp` — upgrade the pinned tool env explici
   drawing). Tools whose description starts with DEPRECATED (#465: `inspect_drawing`,
   `lint_drawing`, `render_drawing`, `view_axes`, `save_drawing_annotations`,
   `suggest_view_layout`) moved to draftwright — don't build on them.
-- Resources (`qwenlake mcp resources build123d`): `build123d://quickref`,
+- Resources (`kisslake mcp resources build123d`): `build123d://quickref`,
   `://selectors`, `://session`, `://bd_warehouse`, `://presentation`, `://skill/<name>`;
   `://drafting*` are deprecated.
 

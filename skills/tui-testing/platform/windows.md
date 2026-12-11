@@ -31,7 +31,7 @@ $tt = "$env:LOCALAPPDATA\Programs\tui-test\tui-test.exe"; $S = 'pwsh-test'
 - A PowerShell function that passes its arguments on with `@args` **drops `--`**; call tui-test
   directly, or pass the arguments as an array.
 - **`submit` can look like a paste.** Windows consoles have no bracketed paste, so apps that
-  detect pastes by timing (qwenlake does) take text plus Enter arriving at once as pasted text with a
+  detect pastes by timing (kisslake does) take text plus Enter arriving at once as pasted text with a
   newline: nothing is sent. Use `type` then `key press Enter` for such apps.
 
 ## Windows: without tui-test

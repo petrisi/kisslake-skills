@@ -70,7 +70,7 @@ try {
 
 Write-Output '== browser content (Edge, own persistent profile)'
 Set-Content greeter.html '<!doctype html><title>Greeter Page</title><label for=n>Name</label> <input id=n> <button onclick="document.getElementById(''r'').textContent=''Hello, ''+document.getElementById(''n'').value+''!''">Greet</button><p id=r></p>'
-$edgeProfile = 'C:\Users\petrisi\qwenlake-test\edge-uia-profile'     # reused: a fresh profile each run costs a failed logon
+$edgeProfile = 'C:\Users\petrisi\kisslake-test\edge-uia-profile'     # reused: a fresh profile each run costs a failed logon
 $edgeExe = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
 Start-Process $edgeExe -ArgumentList "--user-data-dir=$edgeProfile", '--no-first-run', '--new-window', ('file:///' + ((Resolve-Path greeter.html).Path -replace '\\', '/'))
 try {

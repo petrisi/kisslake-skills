@@ -25,7 +25,7 @@ try { & '$($script -replace "'", "''")' $quoted *>&1 | Out-File -Encoding utf8 -
 catch { `$_ | Out-File -Append -Encoding utf8 '$log' }
 Set-Content '$done' "`$code"
 "@
-$name = "qwenlake-in-session-$PID"
+$name = "kisslake-in-session-$PID"
 $action = New-ScheduledTaskAction -Execute (Get-Process -Id $PID).Path -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$wrapper`""
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Seconds ($Timeout + 60)) -AllowStartIfOnBatteries
